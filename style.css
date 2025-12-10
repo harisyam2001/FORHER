@@ -1,0 +1,131 @@
+:root{
+  --bg:#fdeeea;
+  --paper:#fffdf6;
+  --accent:#ff6b81;
+  --muted:#a88f83;
+  --card-shadow: 0 18px 50px rgba(18,12,10,.08);
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(circle at 10% 10%, #fffaf7 0%, #fdf6f4 30%, #fdeeea 100%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* PULSING HEARTS (Option B) */
+.pulse-hearts{position:fixed;inset:0;pointer-events:none;mix-blend-mode:normal;z-index:0}
+.heart{
+  position:absolute;
+  left:50%;
+  top:40%;
+  width:220px;height:220px;
+  transform:translate(-50%,-50%) scale(.8);
+  opacity:.12;
+  filter:blur(14px);
+  background: radial-gradient(circle at 35% 30%, rgba(255,107,129,.9), rgba(255,107,129,.6) 40%, rgba(255,107,129,0) 60%);
+  border-radius:48% 48% 48% 48% / 60% 60% 40% 40%;
+  animation: pulse 3.8s infinite ease-in-out;
+}
+.heart.h2{left:20%;top:20%;width:160px;height:160px;opacity:.08;animation-duration:4.6s}
+.heart.h3{left:82%;top:24%;width:130px;height:130px;opacity:.07;animation-duration:5.2s}
+.heart.h4{left:18%;top:70%;width:140px;height:140px;opacity:.06;animation-duration:4.2s}
+.heart.h5{left:78%;top:72%;width:200px;height:200px;opacity:.09;animation-duration:6s}
+
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) scale(.85); opacity:.08; filter:blur(16px)}
+  40%{transform:translate(-50%,-50%) scale(1); opacity:.12; filter:blur(10px)}
+  80%{transform:translate(-50%,-50%) scale(.95); opacity:.09; filter:blur(12px)}
+  100%{transform:translate(-50%,-50%) scale(.85); opacity:.08; filter:blur(16px)}
+}
+
+/* App layout */
+.app{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;z-index:1}
+
+/* intro */
+.introWrap{position:relative;display:flex;gap:20px;align-items:center;flex-direction:column;z-index:2}
+.sunContainer{opacity:0;transform:translateY(18px);transition:all 900ms cubic-bezier(.2,.9,.3,1)}
+.sunContainer.rise{opacity:1;transform:translateY(0)}
+.sunflowerSVG{width:220px;height:220px;opacity:0;transform:scale(.88);transition:all 900ms cubic-bezier(.2,.9,.3,1)}
+.sunflowerSVG.bloom{opacity:1;transform:scale(1)}
+.sunflowerSVG #petals ellipse{transition:opacity .6s ease, transform .9s ease}
+
+/* open letter button */
+.open-letter-btn{margin-top:18px;padding:12px 18px;border-radius:12px;border:0;background:linear-gradient(180deg,#ff7b94,#ff5f79);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(255,96,120,.14);z-index:3}
+
+/* nav */
+.nav{position:fixed;top:18px;right:18px;display:flex;gap:10px;z-index:40;opacity:0;transform:translateY(-6px);transition:all .32s}
+.nav.show{opacity:1;transform:none}
+.nav a{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.85);text-decoration:none;color:#4b3b36;font-weight:600;box-shadow:0 8px 22px rgba(18,12,10,.06)}
+
+/* envelope overlay */
+.envelopeOverlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,.0) 0%, rgba(0,0,0,.22) 100%);opacity:0;visibility:hidden;transition:opacity .36s, visibility .36s;z-index:30}
+.envelopeOverlay.show{opacity:1;visibility:visible}
+.envelopeSVG{width:86vw;max-width:900px;transition:transform .6s}
+.envelopeSVG.open{transform:translateY(-10px) scale(1.02)}
+
+/* envelope heart pop */
+#envHeart{transform-origin:center;transition:transform .4s ease, opacity .4s}
+
+/* HTML letter overlay (styled like the image) */
+.letterTextOverlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.02));opacity:0;visibility:hidden;transition:opacity .24s;z-index:40}
+.letterTextOverlay.show{opacity:1;visibility:visible}
+.letterInner{
+  width:92%;
+  max-width:720px;
+  background:linear-gradient(180deg,#fffefb,#fffdf9);
+  border-radius:12px;
+  padding:20px;
+  box-shadow: 0 30px 80px rgba(18,12,10,.12);
+  border:1px solid rgba(160,130,120,.06);
+  font-size:18px;
+  line-height:1.7;
+  color:#3e2f2a;
+  position:relative;
+  z-index:45;
+  background-image: url(''); /* optional paper texture if provided */
+}
+/* header style similar to image */
+.letterTitle{
+  margin:0;
+  font-family: 'Great Vibes', cursive;
+  font-size:48px;
+  color:#3a2a25;
+  letter-spacing:.6px;
+  text-align:left;
+}
+
+/* typewriter container styled like a paper block */
+.typewriter{
+  margin-top:12px;
+  min-height:120px;
+  max-height:48vh;
+  overflow:auto;
+  padding:16px;
+  background:linear-gradient(#fffdf6,#fffaf2);
+  border-radius:10px;
+  border:1px solid rgba(210,190,175,.45);
+  box-shadow: 0 10px 30px rgba(18,12,10,.06);
+  font-size:18px;
+  color:#3b2e2a;
+}
+
+/* avatar */
+.avatar{width:56px;height:56px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* buttons */
+.btn{padding:8px 12px;border-radius:10px;border:0;background:#fff;box-shadow:0 10px 30px rgba(18,12,10,.06);cursor:pointer;font-weight:700}
+.closeFull{position:absolute;right:12px;top:12px;border-radius:8px;border:0;background:rgba(255,255,255,.95);padding:6px 8px;cursor:pointer;z-index:60}
+
+/* responsive */
+@media (max-width:720px){
+  .letterTitle{font-size:38px}
+  .sunflowerSVG{width:160px;height:160px}
+  .open-letter-btn{padding:10px 14px}
+}

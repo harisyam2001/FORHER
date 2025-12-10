@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Anniversary — Letter</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* overrides */
+    .slimCard{width:92%;max-width:760px;background:linear-gradient(#fffdf9,#fff9f6);padding:22px;border-radius:14px;box-shadow:0 30px 80px rgba(18,12,10,.12);border:1px solid rgba(160,130,120,.06)}
+    .pageTitle{font-family:'Great Vibes',cursive;font-size:44px;margin-bottom:6px;color:#3a2a25}
+    .pageBody{font-size:18px;color:#3b2e2a;line-height:1.7}
+    .pageControls{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+  </style>
+</head>
+<body>
+  <div class="app" style="padding:18px;display:flex;align-items:center;justify-content:center;min-height:100vh">
+    <div class="slimCard">
+      <div id="pageContent"></div>
+      <div class="pageControls">
+        <button id="prevPage" class="btn">Prev Page</button>
+        <button id="nextPage" class="btn">Next Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- background audio for the site pages (will play only after userGesture and if not in slideshow) -->
+  <audio id="bgTrack" src="./assets/song1.mp3" preload="auto" loop></audio>
+
+  <script>
+    // try to play background audio only if we previously detected a user gesture and we are not in slideshow
+    (function(){
+      try {
+        const bg = document.getElementById('bgTrack');
+        const userGesture = sessionStorage.getItem('userGesture') === 'true';
+        const inSlideshow = sessionStorage.getItem('inSlideshow') === 'true';
+        if(userGesture && !inSlideshow && bg){
+          bg.loop = true;
+          bg.play().catch(()=>{ /* autoplay prevented */ });
+        }
+      } catch(e){}
+    })();
+  </script>
+
+  <script src="letter.js"></script>
+</body>
+</html>

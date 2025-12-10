@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anniversary — Home</title>
+
+  <!-- Fonts (cursive header + friendly rounded body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Pulsing hearts background (Option B) -->
+    <div class="pulse-hearts" aria-hidden="true">
+      <div class="heart h1"></div>
+      <div class="heart h2"></div>
+      <div class="heart h3"></div>
+      <div class="heart h4"></div>
+      <div class="heart h5"></div>
+    </div>
+
+    <!-- Sun + sunflower intro -->
+    <div class="introWrap">
+      <div id="sunSVG" aria-hidden="true" class="sunContainer">
+        <svg id="sun" viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="22" fill="#FFD94A"/>
+          <g fill="#FFB347" class="sunrays">
+            <polygon points="50,2 56,20 44,20"/>
+            <polygon points="98,50 80,56 80,44"/>
+            <polygon points="50,98 56,80 44,80"/>
+            <polygon points="2,50 20,56 20,44"/>
+            <polygon points="86,10 94,26 76,22"/>
+            <polygon points="14,10 24,24 28,8"/>
+            <polygon points="86,90 76,78 94,74"/>
+            <polygon points="14,90 28,92 24,76"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="flowerWrap">
+        <svg id="sunflowerSVG" class="sunflowerSVG" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g id="petals" transform="translate(100,100)">
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0"/>
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0" transform="rotate(40)"/>
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0" transform="rotate(80)"/>
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0" transform="rotate(160)"/>
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0" transform="rotate(200)"/>
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0" transform="rotate(280)"/>
+            <ellipse cx="0" cy="-65" rx="18" ry="40" fill="#FFD24A" opacity="0" transform="rotate(320)"/>
+          </g>
+          <circle cx="100" cy="100" r="30" fill="#6B3E1A" opacity="0"/>
+        </svg>
+      </div>
+    </div>
+
+    <button id="openLetterBtn" class="open-letter-btn" aria-hidden="true">Open Special Letter</button>
+
+    <!-- top nav -->
+    <nav id="nav" class="nav">
+      <a href="#" id="homeBtn">Home</a>
+      <a href="#" id="replayBtn">Replay</a>
+      <a href="#" id="allBtn">Show All</a>
+    </nav>
+
+    <!-- FULLSCREEN ENVELOPE SVG OVERLAY -->
+    <div id="envelopeOverlay" class="envelopeOverlay" aria-hidden="true">
+      <svg id="envelopeSVG" class="envelopeSVG" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="button" aria-label="Open envelope">
+        <!-- envelope back shadow -->
+        <rect x="60" y="150" width="680" height="320" rx="14" ry="14" fill="#f6efe8" />
+        <!-- envelope body (paper visible area) -->
+        <rect id="envBody" x="80" y="160" width="640" height="300" rx="10" ry="10" fill="#fff" stroke="#e6ddd3" stroke-width="2"/>
+        <!-- flap polygon - will rotate around its base -->
+        <polygon id="envFlap" points="80,160 400,60 720,160" fill="#fff" stroke="#e6ddd3" stroke-width="2" />
+        <!-- letter (group) initially hidden inside body; we'll translate it up on open -->
+        <g id="letterGroup" transform="translate(0,0)">
+          <rect id="letterPaper" x="110" y="320" width="580" height="220" rx="10" ry="10" fill="#fffdf6" stroke="#f0e2cf" stroke-width="1.2"/>
+          <rect x="140" y="360" width="500" height="10" rx="5" fill="#f1e3cb" opacity="0.6"/>
+          <rect x="140" y="388" width="460" height="10" rx="5" fill="#f1e3cb" opacity="0.55"/>
+          <rect x="140" y="416" width="520" height="10" rx="5" fill="#f1e3cb" opacity="0.55"/>
+        </g>
+        <!-- heart that pops when envelope opens -->
+        <g id="envHeart" transform="translate(400,190) scale(0)" opacity="0">
+          <path d="M0,-16 C-12,-40 -56,-28 -56,4 C-56,36 -8,56 0,68 C8,56 56,36 56,4 C56,-28 12,-40 0,-16 Z" fill="#ff6b81" />
+        </g>
+      </svg>
+
+      <div class="envelopeHint">Tap to open letter</div>
+    </div>
+
+    <!-- HTML letter overlay that will fade in aligned to the SVG paper -->
+    <div id="letterTextOverlay" class="letterTextOverlay" aria-hidden="true">
+      <button id="closeLetterBtn" class="closeFull" title="Close">✕</button>
+
+      <!-- letterInner is the readable letter positioned to match the SVG paper -->
+      <div class="letterInner" id="letterInner">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div class="avatar"><img src="assets/pic1.jpg" alt="avatar"></div>
+          <div>
+            <h2 class="letterTitle">My letter to you</h2>
+            <small style="color:#666">Because you make every day brighter ✨</small>
+          </div>
+        </div>
+
+        <div id="typewriter" class="typewriter" aria-live="polite"></div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;justify-content:flex-end;">
+          <button id="startSlideshowNow" class="btn">Start Slideshow Now</button>
+          <button id="openFullLetter" class="btn">Read Full Letter</button>
+        </div>
+      </div>
+    </div>
+
+    <footer style="position:absolute;bottom:8px;left:0;right:0;text-align:center;color:rgba(0,0,0,.35);">Made with ❤️</footer>
+  </div>
+
+  <!-- Background track for index & letter pages (looping) -->
+  <audio id="bgTrack" src="./assets/song1.mp3" preload="auto" loop></audio>
+
+  <script src="main.js"></script>
+</body>
+</html>

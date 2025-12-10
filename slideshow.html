@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anniversary — Slideshow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .slideshowPage { height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; gap:12px; background:linear-gradient(#fffaf7,#fff6f4); }
+    .slidesViewport { width:360px; max-width:86vw; aspect-ratio:9/16; background:#000; border-radius:16px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 20px 50px rgba(0,0,0,.12); position:relative; }
+    .slidesViewport img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .controls { display:flex; gap:10px; margin-top:10px; }
+    .btn { padding:8px 12px; border-radius:10px; border:0; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.06); cursor:pointer; font-weight:700; }
+    .hint { opacity:.8; font-size:13px; color:#333; margin-top:6px; }
+    #nextBtn { margin-top:10px; display:none; }
+    @media (max-width:420px){ .slidesViewport{ width:92vw } }
+  </style>
+</head>
+<body>
+  <div class="app slideshowPage">
+    <div class="slidesViewport" id="slidesViewport" aria-live="polite">
+      <img id="slideImg" src="./assets/pic2.jpg" alt="slideshow image" />
+    </div>
+
+    <div class="controls" role="group" aria-label="Slideshow controls">
+      <button id="prev" class="btn" aria-label="Previous">Prev</button>
+      <button id="playPause" class="btn" aria-label="Pause">Pause</button>
+      <button id="next" class="btn" aria-label="Next">Next</button>
+    </div>
+
+    <div class="hint">EACH OF THESE FLOWERS CARRY A STORY OF MY LOVE FOR U DEAR.</div>
+
+    <!-- slideshow track (separate from site bg music) -->
+    <audio id="track" src="./assets/song.mp3" preload="auto"></audio>
+
+    <div>
+      <button id="nextBtn" class="btn" aria-hidden="true">Next</button>
+    </div>
+  </div>
+
+<script src="slideshow.js"></script>
+</body>
+</html>
